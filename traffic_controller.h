@@ -4,21 +4,18 @@
 #include <systemc.h>
 
 SC_MODULE(TrafficController) {
-    sc_signal<bool> NS_sensor;
-    sc_signal<bool> SN_sensor;
-    sc_signal<bool> EW_sensor;
-    sc_signal<bool> WE_sensor;
-    std::vector<sc_signal<bool>> lights{NS_light, SN_light, EW_light, WE_light}; 
+
+public:
+    //0 = NS, 1 = SN, 2 = EW, 3 = WE
+    sc_signal<bool> lights[4];
+    sc_signal<bool> sensors[4];
+
 
     SC_CTOR(TrafficController);
 
-    void set_light();
+private:
+    void run();
     
 }
-
-
-
-
-
 
 #endif
