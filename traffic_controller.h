@@ -6,9 +6,8 @@
 SC_MODULE(TrafficController) {
 
 public:
-    //0 = NS, 1 = SN, 2 = EW, 3 = WE
-    sc_signal<bool> lights[4];
-    sc_signal<bool> sensors[4];
+    sc_signal<bool> light_NS, light_SN, light_EW, light_WE;
+    sc_signal<bool> sensor_NS, sensor_SN, sensor_EW, sensor_WE;
 
 
     SC_CTOR(TrafficController);

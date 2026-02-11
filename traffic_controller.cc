@@ -14,42 +14,42 @@ void TrafficController::run() {
     while (true) {
         if (state == VERTICAL) {
 
-            lights[0].write(false);
-            lights[1].write(false);
-            lights[2].write(false);
-            lights[3].write(false);
+            light_NS.write(false);
+            light_SN.write(false);
+            light_EW.write(false);
+            light_WE.write(false);
 
-            if (sensors[0].read()) {
-                lights[0].write(true);
+            if (light_NS.read()) {
+                sensor_NS.write(true);
             }
 
-            if (sensors[1].read()) {
-                lights[1].write(true);
+            if (light_SN.read()) {
+                sensor_SN.write(true);
             }
 
             wait(5, SC_SEC);
 
-            if (sensors[2].read() || sensors[3].read()) {
+            if (sensor_EW.read() || sensor_WE.read()) {
                 state = HORIZONTAL;
             }
         }
         else if (state == HORIZONTAL) {
-            lights[0].write(false);
-            lights[1].write(false);
-            lights[2].write(false);
-            lights[3].write(false);
+            light_NS.write(false);
+            light_SN.write(false);
+            light_EW.write(false);
+            light_WE.write(false);
 
-            if (sensors[2].read()) {
-                lights[2].write(true);
+            if (sensor_EW.read()) {
+                light_EW.write(true);
             }
 
-            if (sensors[3].read()) {
-                lights[3].write(true);
+            if (sensor_WE.read()) {
+                light_WE.write(true);
             }
 
             wait(5, SC_SEC);
 
-            if (sensors[0].read() || sensors[1].read()) {
+            if (sensor_NS.read() || sensor_SN.read()) {
                 state = VERTICAL;
             }
         }
