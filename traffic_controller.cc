@@ -14,10 +14,10 @@ void TrafficController::run() {
     while (true) {
         if (state == VERTICAL) {
 
-            //Turn off all lights
-            for (i : lights) {
-                i.write(false);
-            }
+            lights[0].write(false);
+            lights[1].write(false);
+            lights[2].write(false);
+            lights[3].write(false);
 
             if (sensors[0].read()) {
                 lights[0].write(true);
@@ -34,10 +34,10 @@ void TrafficController::run() {
             }
         }
         else if (state == HORIZONTAL) {
-            //Turn off all lights
-            for (i : lights) {
-                i.write(false);
-            }
+            lights[0].write(false);
+            lights[1].write(false);
+            lights[2].write(false);
+            lights[3].write(false);
 
             if (sensors[2].read()) {
                 lights[2].write(true);
