@@ -7,6 +7,7 @@
 int main(int argc, char* argv[]) {
     sc_signal<bool> light_NS, light_SN, light_WE, light_EW;
     sc_signal<bool> sensor_NS, sensor_SN, sensor_WE, sensor_EW;
+    sc_signal<int> queue_NS, queue_SN, queue_EW, queue_WE;
 
 
     TrafficController controller("controller");
@@ -23,6 +24,10 @@ int main(int argc, char* argv[]) {
     controller.sensor_SN(sensor_SN);
     controller.sensor_WE(sensor_WE);
     controller.sensor_EW(sensor_EW);
+    controller.queue_NS(queue_NS);
+    controller.queue_SN(queue_SN);
+    controller.queue_WE(queue_WE);
+    controller.queue_EW(queue_EW);
 
     // Connect generator
     generator.sensor_NS(sensor_NS);
@@ -35,8 +40,12 @@ int main(int argc, char* argv[]) {
     monitor.light_SN(light_SN);
     monitor.light_WE(light_WE);
     monitor.light_EW(light_EW);
-
-    sc_start(60, SC_SEC);
-
+    monitor.queue_NS(queue_NS);
+    monitor.queue_SN(queue_SN);
+    monitor.queue_WE(queue_WE);
+    monitor.queue_EW(queue_EW);
+    
+    sc_start(50, SC_SEC);
+    
     return 0;
 }

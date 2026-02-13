@@ -3,7 +3,7 @@
 TrafficController::TrafficController(sc_module_name name)
     : sc_module(name)
 {
-    SC_THREAD(run)
+    SC_THREAD(run);
 }
 
 void TrafficController::run() {
@@ -19,39 +19,87 @@ void TrafficController::run() {
             light_EW.write(false);
             light_WE.write(false);
 
-            if (light_NS.read()) {
-                sensor_NS.write(true);
+            if (sensor_NS.read()) queue_NS.write(queue_NS.read() + 1);
+            if (sensor_SN.read()) queue_SN.write(queue_SN.read() + 1);
+            if (sensor_EW.read()) queue_EW.write(queue_EW.read() + 1);
+            if (sensor_WE.read()) queue_WE.write(queue_WE.read() + 1);
+            
+            for (int i = 5; i > 0; i--) {
+                if (queue_NS.read() > 0) {
+                    light_NS.write(true);
+                    queue_NS.write(queue_NS.read() - 1);
+                }
+                else {
+                    light_NS.write(false);
+                }
+                
+                if (queue_SN.read() > 0) {
+                    light_SN.write(true);
+                    queue_SN.write(queue_SN.read() - 1);
+                }
+                else {
+                    light_SN.write(false);
+                }
+
+                wait(1, SC_SEC);
+
+                
+                if (sensor_NS.read()) queue_NS.write(queue_NS.read() + 1);
+                if (sensor_SN.read()) queue_SN.write(queue_SN.read() + 1);
+                if (sensor_EW.read()) queue_EW.write(queue_EW.read() + 1);
+                if (sensor_WE.read()) queue_WE.write(queue_WE.read() + 1);
             }
+            
 
-            if (light_SN.read()) {
-                sensor_SN.write(true);
-            }
-
-            wait(5, SC_SEC);
-
-            if (sensor_EW.read() || sensor_WE.read()) {
+            if (queue_EW.read() > 0 || queue_WE.read() > 0) {
                 state = HORIZONTAL;
             }
         }
         else if (state == HORIZONTAL) {
+
             light_NS.write(false);
             light_SN.write(false);
             light_EW.write(false);
             light_WE.write(false);
 
-            if (sensor_EW.read()) {
-                light_EW.write(true);
+           
+            if (sensor_NS.read()) queue_NS.write(queue_NS.read() + 1);
+            if (sensor_SN.read()) queue_SN.write(queue_SN.read() + 1);
+            if (sensor_EW.read()) queue_EW.write(queue_EW.read() + 1);
+            if (sensor_WE.read()) queue_WE.write(queue_WE.read() + 1);
+
+            for (int i = 5; i > 0; i--) {
+                if (queue_EW.read() > 0) {
+                    light_EW.write(true);
+                    queue_EW.write(queue_EW.read() - 1);
+                }
+                else {
+                    light_EW.write(false);
+                }
+                
+                if (queue_WE.read() > 0) {
+                    light_WE.write(true);
+                    queue_WE.write(queue_WE.read() - 1);
+                }
+                else {
+                    light_WE.write(false);
+                }
+
+                wait(1, SC_SEC);
+
+                
+                if (sensor_NS.read()) queue_NS.write(queue_NS.read() + 1);
+                if (sensor_SN.read()) queue_SN.write(queue_SN.read() + 1);
+                if (sensor_EW.read()) queue_EW.write(queue_EW.read() + 1);
+                if (sensor_WE.read()) queue_WE.write(queue_WE.read() + 1);
             }
 
-            if (sensor_WE.read()) {
-                light_WE.write(true);
-            }
+            //wait(5, SC_SEC);
 
-            wait(5, SC_SEC);
-
-            if (sensor_NS.read() || sensor_SN.read()) {
+            if (queue_NS.read() > 0 || queue_SN.read() > 0) {
                 state = VERTICAL;
             }
         }
     }
 }
+
