@@ -7,7 +7,7 @@ SC_MODULE(TrafficMonitor) {
 
 public:
     sc_in<bool> light_NS, light_SN, light_EW, light_WE;
-    sc_in<int> queue_NS, queue_SN, queue_EW, queue_WE;;
+    sc_in<bool> sensor_NS, sensor_SN, sensor_EW, sensor_WE;;
     
     SC_HAS_PROCESS(TrafficMonitor);
     TrafficMonitor(sc_module_name name);

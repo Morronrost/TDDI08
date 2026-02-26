@@ -1,0 +1,213 @@
+Statistics file: stats.txt
+
+
+Simulation executed with SWARM cores on AMBA AHB (signal model) interconnection
+Simulation executed with 1 buses connected by 0 bridges
+Simulation executed with 1 cores (1 masters including DMAs and smart memories)
+4 slaves: 1 private, 1 shared, 1 semaphores, 1 interrupt,
+          0 core-associated, 0 storage, 0 frequency scaling,
+          0 smart memories, 0 FFT devices
+          (private on, core-associated off, frequency scaling off,
+          smartmem off)
+DMA controllers disabled
+Scratchpad memories disabled
+Instruction scratchpad memories disabled
+Queue memories disabled
+Advanced statistics on, Access traces off, TG traces off
+Simulation executed without OCP interfacing (where applicable)
+Master system clock period set to 5 ns
+VCD waveforms off
+Partitioned scratchpad analysis off, /dev/pts prompt skipped
+Data cache of 1024 bytes, 2-way set associative, having 0 wait states
+Cache write policy: write through
+Instruction cache of 8192 bytes, direct mapped, having 0 wait states
+Simulation executed with static frequency scaling
+Master clock dividers set to: 7
+Interconnect clock dividers set to: 1
+PLL delays (in master system clock cycles) set to: 100 100
+Latencies: interrupts 1, memories 1 (initial) 1 (back-to-back)
+Statistics collected since benchmark request
+
+
+---------------------------------------------------------------------------------
+
+
+Simulation executed: Thu Feb 26 15:40:28 2026
+Elapsed time - overall simulation: 0:03 minutes
+Total simulated master system cycles: 2185443 (10927215 ns)
+CPU cycles simulated per second: 728481.0
+Elapsed time - processor 0 critical section: 0:03 minutes
+
+
+---------------------------------------------------------------------------------
+
+
+-----------------------
+Interconnect statistics
+-----------------------
+Overall exec time             = 2175117 master system cycles (10875585 ns)
+1-CPU average exec time       = 2175117 master system cycles (10875585 ns)
+Concurrent exec time          = 2175117 master system cycles (10875585 ns)
+Bus busy                      = 61053 master system cycles (2.81% of 2175117)
+Bus transferring data         = 21572 master system cycles (0.99% of 2175117, 35.33% of 61053)
+Bus Accesses                  = 17911 (6839 SR, 9852 SW, 1220 BR, 0 BW: 8059 R, 9852 W)
+Time (ns) to bus access (R)   = 80590 over 8059 accesses (max 10, avg 10.00, min 10)
+Time (ns) to bus compl. (R)   = 197780 over 8059 accesses (max 50, avg 24.54, min 20)
+Time (ns) to bus access (W)   = 98520 over 9852 accesses (max 10, avg 10.00, min 10)
+Time (ns) to bus compl. (W)   = 197040 over 9852 accesses (max 20, avg 20.00, min 20)
+Time (ns) to bus access (SR)  = 68390 over 6839 accesses (max 10, avg 10.00, min 10)
+Time (ns) to bus compl. (SR)  = 136780 over 6839 accesses (max 20, avg 20.00, min 20)
+Time (ns) to bus access (SW)  = 98520 over 9852 accesses (max 10, avg 10.00, min 10)
+Time (ns) to bus compl. (SW)  = 197040 over 9852 accesses (max 20, avg 20.00, min 20)
+Time (ns) to bus access (BR)  = 12200 over 1220 accesses (max 10, avg 10.00, min 10)
+Time (ns) to bus compl. (BR)  = 61000 over 1220 accesses (max 50, avg 50.00, min 50)
+
+
+---------------------------------------------------------------------------------
+
+
+-----------------
+SWARM Processor 0
+-----------------
+Direct Accesses               = 0 to DMA
+Bus Accesses                  = 17911 (6839 SR, 9852 SW, 1220 BR, 0 BW: 8059 R, 9852 W)
+Time (ns) to bus access (R)   = 80590 over 8059 accesses (max 10, avg 10.00, min 10)
+Time (ns) to bus compl. (R)   = 197780 over 8059 accesses (max 50, avg 24.54, min 20)
+Time (ns) to bus access (W)   = 98520 over 9852 accesses (max 10, avg 10.00, min 10)
+Time (ns) to bus compl. (W)   = 197040 over 9852 accesses (max 20, avg 20.00, min 20)
+Time (ns) to bus access (SR)  = 68390 over 6839 accesses (max 10, avg 10.00, min 10)
+Time (ns) to bus compl. (SR)  = 136780 over 6839 accesses (max 20, avg 20.00, min 20)
+Time (ns) to bus access (BR)  = 12200 over 1220 accesses (max 10, avg 10.00, min 10)
+Time (ns) to bus compl. (BR)  = 61000 over 1220 accesses (max 50, avg 50.00, min 50)
+Time (ns) to bus access (SW)  = 98520 over 9852 accesses (max 10, avg 10.00, min 10)
+Time (ns) to bus compl. (SW)  = 197040 over 9852 accesses (max 20, avg 20.00, min 20)
+Time (ns) to bus access (tot) = 179110 over 17911 accesses (max 10, avg 10.00, min 10)
+Time (ns) to bus compl. (tot) = 394820 over 17911 accesses (max 50, avg 22.04, min 20)
+Wrapper overhead cycles       = 35822
+Total bus activity cycles     = 430642 (bus completion + wrapper OH)
+"Free" bus accesses           = 0 (0.00% of 17911)
+Idle cycles                   = 0
+
++==================+=======================+
+|                  |      Current setup    |
+|                  |    Ext Acc     Cycles |
++==================+=======================+
+| Private reads    |      1220*     190113 |
+| Bus+Wrapper waits|                 14640 |
+| Private writes   |       5499       5499 |
+| Bus+Wrapper waits|                  5499 |
++==================+=======================+
+| Shared reads     |       6839      13678 |
+| Bus+Wrapper waits|                 41034 |
+| Shared writes    |       4353       4353 |
+| Bus+Wrapper waits|                  4353 |
++------------------+-----------------------+
+| Semaphore reads  |          0          0 |
+| Bus+Wrapper waits|                     0 |
+| Semaphore writes |          0          0 |
+| Bus+Wrapper waits|                     0 |
++------------------+-----------------------+
+| Interrupt writes |          0          0 |
+| Bus+Wrapper waits|                     0 |
++==================+=======================+
+| Internal reads   |                     5 |
+| Internal writes  |                   973 |
++==================+=======================+
+| SWARM total      |      17911     214621 |
+| Wait cycles total|                 65526 |
+| Pipeline stalls  |                 30584 |
++------------------+-----------------------+
+| Overall total    |      17911     310731 |
++==================+=======================+
+
+---Cache performance---
+* Read bursts due to 1220 cache misses out of 182793 cacheable reads. Misses
+also cost 7320 int cycles to refill. All writes were write-through.
+Reads are done by reading tag and data in parallel (so data reads happen
+even on cache misses); write-throughs always involve a tag read followed,
+only in case of hit, by a data word write.
+D-Cache: 10299 read hits; 170 read misses (680 single-word refills)
+D-Cache: 4780 write-through hits; 719 write-through misses
+D-Cache total: 15968 tag reads, 170 tag writes
+               10469 data reads, 170 data line writes, 4780 data word writes
+D-Cache Miss Rate: 1.68%
+I-Cache: 172494 read hits; 1050 read misses (4200 single-word refills)
+I-Cache: 0 write-through hits; 0 write-through misses
+I-Cache total: 173544 tag reads, 1050 tag writes
+               173544 data reads, 1050 data line writes, 0 data word writes
+I-Cache Miss Rate: 0.61%
+
+
+---------------------------------------------------------------------------------
+
+
+==============================================================================
+----------------
+Power estimation
+----------------
+
+  Energy spent:
+ARM 0:
+   core:       4587884.58 [pJ]
+   icache:    23564524.28 [pJ]
+   dcache:      730717.29 [pJ]
+   scratch:          0.00 [pJ]
+   i-scratch:        0.00 [pJ]
+RAM 00:        1964528.59 [pJ]
+RAM 01:        1996577.59 [pJ]
+RAM 02:              0.00 [pJ]
+RAM 03:              0.00 [pJ]
+Bus 0:
+   typ:              0.00 [pJ]
+   max:              0.00 [pJ]
+   min:              0.00 [pJ]
+-------------------------------------
+Partial sums:
+   ARM cores:  4587884.58 [pJ]
+   icaches:   23564524.28 [pJ]
+   dcaches:     730717.29 [pJ]
+   scratches:        0.00 [pJ]
+   i-scratches:      0.00 [pJ]
+RAMs:          3961106.18 [pJ]
+DMAs:                0.00 [pJ]
+Bridges:             0.00 [pJ]
+Buses:
+   typ:              0.00 [pJ]
+   max:              0.00 [pJ]
+   min:              0.00 [pJ]
+-------------------------------------
+-------------------------------------
+Total:        32844232.33 [pJ] typ
+Total:        32844232.33 [pJ] max
+Total:        32844232.33 [pJ] min
+------------------------------------------------------------------------------
+
+  Power spent:
+ARM 0:
+   core:             0.42 [mW]
+   icache:           2.17 [mW]
+   dcache:           0.07 [mW]
+   scratch:          0.00 [mW]
+   i-scratch:        0.00 [mW]
+RAM 00:              0.18 [mW]
+RAM 01:              0.18 [mW]
+RAM 02:              0.00 [mW]
+RAM 03:              0.00 [mW]
+Bus 0:
+   typ:              0.00 [mW]
+   max:              0.00 [mW]
+   min:              0.00 [mW]
+==============================================================================
+RAM 0:  4880 [reads]  5499 [writes] 0 [stalls] 0 [noops]
+	idle energy         0.00 pJ
+RAM 1:  6839 [reads]  4353 [writes] 0 [stalls] 0 [noops]
+	idle energy         0.00 pJ
+RAM 2:  0 [reads]  0 [writes] 0 [stalls] 0 [noops]
+RAM 3:  0 [reads]  0 [writes] 0 [stalls] 0 [noops]
+==============================================================================
+Cache Accesses:  tag_R tagW dataR datalW datawW dirtyR dirtyW bitR bitW
+Instruction cache
+CACHE 0  -  173544 1050 173544 1050 0 173544 1050 0 0
+Data cache
+CACHE 0  -  15968 170 10469 170 4780 15968 170 0 0
+==============================================================================
